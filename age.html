@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate your precise age with detailed analytics and beautiful visualizations">
+    <meta name="theme-color" content="#0a0a0f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <title>Professional Age Calculator - Precise Age Analytics</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen" aria-hidden="true">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <i class="fas fa-hourglass-half"></i>
+            </div>
+            <h2>Initializing Calculator</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Navigation -->
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-content">
+                <div class="logo" role="img" aria-label="AgeCalc Pro Logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-hourglass-half" aria-hidden="true"></i>
+                    </div>
+                    <span class="logo-text">AgeCalc Pro</span>
+                </div>
+                
+                <div class="nav-actions">
+                    <div class="current-date" id="currentDate" aria-live="polite"></div>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light theme">
+                        <i class="fas fa-moon" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="main-content" role="main">
+            <div class="calculator-container">
+                <!-- Input Section -->
+                <section class="input-section" aria-labelledby="calculator-heading">
+                    <div class="hero-content">
+                        <h1 id="calculator-heading" class="main-title">
+                            Calculate Your
+                            <span class="gradient-text">Precise Age</span>
+                        </h1>
+                        <p class="subtitle">
+                            Discover detailed insights about your life journey with our advanced age analytics
+                        </p>
+                    </div>
+                    
+                    <div class="form-container">
+                        <form id="ageCalculatorForm" class="age-form" novalidate>
+                            <fieldset class="date-fieldset">
+                                <legend class="form-legend">Enter Your Birth Date</legend>
+                                
+                                <div class="date-inputs">
+                                    <div class="input-group">
+                                        <label for="day" class="input-label">Day</label>
+                                        <div class="select-wrapper">
+                                            <select id="day" name="day" required aria-describedby="day-error">
+                                                <option value="">DD</option>
+                                            </select>
+                                            <i class="fas fa-chevron-down select-icon" aria-hidden="true"></i>
+                                        </div>
+                                        <div id="day-error" class="error-message" role="alert"></div>
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="month" class="input-label">Month</label>
+                                        <div class="select-wrapper">
+                                            <select id="month" name="month" required aria-describedby="month-error">
+                                                <option value="">MM</option>
+                                                <option value="0">January</option>
+                                                <option value="1">February</option>
+                                                <option value="2">March</option>
+                                                <option value="3">April</option>
+                                                <option value="4">May</option>
+                                                <option value="5">June</option>
+                                                <option value="6">July</option>
+                                                <option value="7">August</option>
+                                                <option value="8">September</option>
+                                                <option value="9">October</option>
+                                                <option value="10">November</option>
+                                                <option value="11">December</option>
+                                            </select>
+                                            <i class="fas fa-chevron-down select-icon" aria-hidden="true"></i>
+                                        </div>
+                                        <div id="month-error" class="error-message" role="alert"></div>
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="year" class="input-label">Year</label>
+                                        <div class="select-wrapper">
+                                            <select id="year" name="year" required aria-describedby="year-error">
+                                                <option value="">YYYY</option>
+                                            </select>
+                                            <i class="fas fa-chevron-down select-icon" aria-hidden="true"></i>
+                                        </div>
+                                        <div id="year-error" class="error-message" role="alert"></div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                            
+                            <button type="submit" class="compute-btn" id="computeBtn">
+                                <span class="btn-content">
+                                    <i class="fas fa-calculator btn-icon" aria-hidden="true"></i>
+                                    <span class="btn-text">Calculate Age</span>
+                                </span>
+                                <div class="btn-loading" aria-hidden="true">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                </div>
+                            </button>
+                        </form>
+                        
+                        <!-- Quick Actions -->
+                        <div class="quick-actions">
+                            <button type="button" class="quick-action-btn" id="todayBtn" aria-label="Set to today's date">
+                                <i class="fas fa-calendar-day" aria-hidden="true"></i>
+                                Today
+                            </button>
+                            <button type="button" class="quick-action-btn" id="clearBtn" aria-label="Clear all fields">
+                                <i class="fas fa-times" aria-hidden="true"></i>
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Results Section -->
+                <section class="results-section" id="resultsSection" aria-labelledby="results-heading" aria-live="polite">
+                    <div class="results-header">
+                        <h2 id="results-heading" class="results-title">Age Analysis</h2>
+                        <div class="age-badge" id="ageBadge">
+                            <span id="primaryAge">Ready to calculate</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Primary Metrics -->
+                    <div class="metrics-grid" role="region" aria-label="Age metrics">
+                        <div class="metric-card primary" role="article">
+                            <div class="metric-icon">
+                                <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                            </div>
+                            <div class="metric-content">
+                                <div class="metric-value" id="exactAge">
+                                    <span class="years">0</span>y 
+                                    <span class="months">0</span>m 
+                                    <span class="days">0</span>d
+                                </div>
+                                <div class="metric-label">Exact Age</div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card" role="article">
+                            <div class="metric-icon">
+                                <i class="fas fa-sun" aria-hidden="true"></i>
+                            </div>
+                            <div class="metric-content">
+                                <div class="metric-value" id="totalDaysLived">0</div>
+                                <div class="metric-label">Days Lived</div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card" role="article">
+                            <div class="metric-icon">
+                                <i class="fas fa-clock" aria-hidden="true"></i>
+                            </div>
+                            <div class="metric-content">
+                                <div class="metric-value" id="totalHoursLived">0</div>
+                                <div class="metric-label">Hours Lived</div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card" role="article">
+                            <div class="metric-icon">
+                                <i class="fas fa-heartbeat" aria-hidden="true"></i>
+                            </div>
+                            <div class="metric-content">
+                                <div class="metric-value" id="totalMinutesLived">0</div>
+                                <div class="metric-label">Minutes Lived</div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card" role="article">
+                            <div class="metric-icon">
+                                <i class="fas fa-birthday-cake" aria-hidden="true"></i>
+                            </div>
+                            <div class="metric-content">
+                                <div class="metric-value" id="nextBirthday">-- days</div>
+                                <div class="metric-label">Until Next Birthday</div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card" role="article">
+                            <div class="metric-icon">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                            </div>
+                            <div class="metric-content">
+                                <div class="metric-value" id="weekDay">--</div>
+                                <div class="metric-label">Born On</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Insights -->
+                    <div class="insights-section">
+                        <div class="insight-card">
+                            <h3>Life Statistics</h3>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-value" id="totalSeconds">0</span>
+                                    <span class="stat-label">Seconds</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value" id="totalWeeks">0</span>
+                                    <span class="stat-label">Weeks</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value" id="totalMonths">0</span>
+                                    <span class="stat-label">Months</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value" id="zodiacSign">--</span>
+                                    <span class="stat-label">Zodiac Sign</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="insight-card">
+                            <h3>Fun Facts</h3>
+                            <div id="funFacts" class="fun-facts"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Section -->
+                    <div class="timeline-section">
+                        <h3 class="timeline-title">
+                            <i class="fas fa-route" aria-hidden="true"></i>
+                            Life Milestones
+                        </h3>
+                        <div class="timeline" id="timeline" role="list"></div>
+                    </div>
+                    
+                    <!-- Share Section -->
+                    <div class="share-section">
+                        <h3>Share Your Results</h3>
+                        <div class="share-actions">
+                            <button class="share-btn" id="copyBtn" aria-label="Copy results to clipboard">
+                                <i class="fas fa-copy" aria-hidden="true"></i>
+                                Copy
+                            </button>
+                            <button class="share-btn" id="downloadBtn" aria-label="Download results as image">
+                                <i class="fas fa-download" aria-hidden="true"></i>
+                                Download
+                            </button>
+                            <button class="share-btn" id="shareBtn" aria-label="Share results">
+                                <i class="fas fa-share-alt" aria-hidden="true"></i>
+                                Share
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="footer" role="contentinfo">
+            <div class="footer-content">
+                <p>&copy; 2025 AgeCalc Pro. Developed by Purvika Jagtap</p>
+                <div class="footer-links">
+                    <a href="#" aria-label="Privacy policy">Privacy</a>
+                    <a href="#" aria-label="Terms of service">Terms</a>
+                    <a href="#" aria-label="Contact us">Contact</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+    
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
